@@ -22,12 +22,13 @@ const Navbar: React.FC = () => {
         <Link to="/" className="navbar-brand">
           🏥 TurnosMed
         </Link>
-        
+
         <div className="navbar-menu">
           <Link to="/" className="navbar-link">Inicio</Link>
+          <Link to="/buscador-medicamentos" className="navbar-link">Medicamentos</Link>
           <Link to="/precios" className="navbar-link">Precios</Link>
           <Link to="/chatbot" className="navbar-link">💬 Asistente</Link>
-          
+
           {user ? (
             <>
               <Link to="/crear-turno" className="navbar-link">Sacar Turno</Link>

@@ -1,4 +1,3 @@
-/* App component styles */
 .App {
   min-height: 100vh;
   display: flex;
@@ -11,7 +10,7 @@
   flex-direction: column;
 }
 
-/* Loading states */
+
 .loading-overlay {
   position: fixed;
   top: 0;
@@ -35,11 +34,16 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
-/* Error states */
+
 .error-message {
   background-color: #fed7d7;
   border: 1px solid #feb2b2;
@@ -60,7 +64,7 @@
   text-align: center;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
   .App {
     font-size: 14px;

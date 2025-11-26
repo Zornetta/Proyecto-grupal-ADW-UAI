@@ -7,7 +7,7 @@ import './Login.css';
 const Login: React.FC = () => {
   const { user, login, register } = useAuth();
   const navigate = useNavigate();
-  
+
   const [isRegistering, setIsRegistering] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -42,9 +42,9 @@ const Login: React.FC = () => {
       } else {
         await login(formData.email, formData.password);
       }
-    } catch (err: any) {
-      // Parsear errores de validación
-      const errorMessage = err.message || 'Error en la autenticación';
+    } catch (err) {
+
+      const errorMessage = err instanceof Error ? err.message : 'Error en la autenticación';
       if (errorMessage.includes('Errores de validación:')) {
         const validationErrors = errorMessage
           .replace('Errores de validación: ', '')
@@ -66,25 +66,25 @@ const Login: React.FC = () => {
           <div className="login-header">
             <h1>{isRegistering ? 'Crear Cuenta' : 'Iniciar Sesión'}</h1>
             <p>
-              {isRegistering 
+              {isRegistering
                 ? 'Crea tu cuenta para gestionar tus turnos médicos'
                 : 'Accede a tu cuenta para gestionar tus turnos médicos'
               }
             </p>
           </div>
-          
+
           <div className="login-content">
             <div className="welcome-message">
               <div className="medical-icon-login">🏥</div>
               <h2>Bienvenido a TurnosMed</h2>
               <p>
-                {isRegistering 
+                {isRegistering
                   ? 'Completa el formulario para crear tu cuenta.'
                   : 'Inicia sesión para acceder a todas las funcionalidades.'
                 }
               </p>
             </div>
-            
+
             <form onSubmit={handleSubmit} className="auth-form">
               {isRegistering && (
                 <>
@@ -113,7 +113,7 @@ const Login: React.FC = () => {
                   </div>
                 </>
               )}
-              
+
               <div className="form-group">
                 <label htmlFor="email">Email</label>
                 <input
@@ -126,7 +126,7 @@ const Login: React.FC = () => {
                   placeholder="Ingresa tu email"
                 />
               </div>
-              
+
               <div className="form-group">
                 <label htmlFor="password">Contraseña</label>
                 <input
@@ -158,14 +158,14 @@ const Login: React.FC = () => {
               )}
 
               {isRegistering && (
-                <PasswordValidator 
-                  password={formData.password} 
-                  showRequirements={true} 
+                <PasswordValidator
+                  password={formData.password}
+                  showRequirements={true}
                 />
               )}
 
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className="auth-submit-btn"
                 disabled={loading}
               >

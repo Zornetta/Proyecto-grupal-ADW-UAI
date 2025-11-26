@@ -14,7 +14,7 @@ export interface CreateUserDto {
   email: string;
   name: string;
   phone?: string;
-  password_hash: string; // Cambiar a password_hash para consistencia
+  password_hash: string;
 }
 
 export interface UpdateUserDto {
@@ -85,7 +85,7 @@ export interface Servicio {
   id: string;
   nombre: string;
   precio: number;
-  duracion: number; // en minutos
+  duracion: number;
   descripcion?: string;
   activo: boolean;
   created_at: Date;
@@ -115,7 +115,7 @@ export interface AuthenticatedRequest extends Request {
   };
 }
 
-// Extensión de tipos globales para Express
+
 declare global {
   namespace Express {
     interface Request {

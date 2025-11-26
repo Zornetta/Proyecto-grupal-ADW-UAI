@@ -15,10 +15,10 @@ const Home: React.FC = () => {
             Sistema profesional de gestión de turnos médicos
           </p>
           <p className="hero-description">
-            Reserva tus citas médicas de forma fácil y rápida. 
+            Reserva tus citas médicas de forma fácil y rápida.
             Gestiona tus turnos desde cualquier lugar y en cualquier momento.
           </p>
-          
+
           <div className="hero-actions">
             {user ? (
               <>
@@ -41,7 +41,7 @@ const Home: React.FC = () => {
             )}
           </div>
         </div>
-        
+
         <div className="hero-image">
           <div className="medical-icon">🏥</div>
         </div>
@@ -56,19 +56,19 @@ const Home: React.FC = () => {
               <h3>Fácil Programación</h3>
               <p>Reserva tus turnos en pocos clicks, selecciona fecha y hora que mejor te convenga.</p>
             </div>
-            
+
             <div className="feature-card">
               <div className="feature-icon">⚡</div>
               <h3>Confirmación Instantánea</h3>
               <p>Recibe confirmación inmediata de tu turno y recordatorios automáticos.</p>
             </div>
-            
+
             <div className="feature-card">
               <div className="feature-icon">📱</div>
               <h3>Gestión Online</h3>
               <p>Administra todos tus turnos desde tu dispositivo, cancela o reagenda cuando necesites.</p>
             </div>
-            
+
             <div className="feature-card">
               <div className="feature-icon">🔒</div>
               <h3>Seguro y Confiable</h3>

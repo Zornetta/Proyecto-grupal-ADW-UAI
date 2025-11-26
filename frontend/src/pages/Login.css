@@ -25,6 +25,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -130,7 +131,7 @@
   gap: 10px;
 }
 
-/* Error handling styles */
+
 .error-message {
   background: #fed7d7;
   border: 1px solid #feb2b2;
@@ -147,6 +148,7 @@
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -189,7 +191,7 @@
   top: 4px;
 }
 
-/* Password validator styles */
+
 .password-validator {
   margin-bottom: 20px;
 }
@@ -223,7 +225,7 @@
   text-align: center;
 }
 
-/* Form validation styles */
+
 .form-group {
   margin-bottom: 20px;
 }
@@ -327,15 +329,15 @@
   .login-card {
     margin: 20px;
   }
-  
+
   .login-header {
     padding: 30px 20px;
   }
-  
+
   .login-content {
     padding: 30px 20px;
   }
-  
+
   .login-header h1 {
     font-size: 1.8rem;
   }
