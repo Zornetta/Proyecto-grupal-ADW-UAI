@@ -14,6 +14,7 @@ TurnosMed es una plataforma web completa que permite a los usuarios gestionar tu
 4. **Sacar turno**: Reservar turnos seleccionando especialidad, fecha y horario disponible
 5. **Ver turnos**: Visualizar todos los turnos agendados con detalles completos
 6. **Cancelar turnos**: Cancelar turnos con hasta 24 horas de anticipación
+7. **Buscar Medicamentos**: Consultar información oficial de medicamentos (Vademécum) utilizando la API de OpenFDA
 
 ## 🏗️ Arquitectura del Sistema
 
@@ -45,6 +46,7 @@ TurnosMed es una plataforma web completa que permite a los usuarios gestionar tu
 │ • MisTurnos.tsx - Lista de turnos del usuario             │
 │ • ChatBot.tsx - Interfaz del chatbot                      │
 │ • Precios.tsx - Lista de precios y servicios              │
+│ • DrugSearch.tsx - Buscador de medicamentos (Vademécum)   │
 ├─────────────────────────────────────────────────────────────┤
 │                    CAPA DE COMPONENTES                     │
 ├─────────────────────────────────────────────────────────────┤
@@ -135,6 +137,7 @@ TurnosMed es una plataforma web completa que permite a los usuarios gestionar tu
 ### **IA y Servicios Externos**
 - **OpenAI GPT**: Integración con API de OpenAI para respuestas inteligentes
 - **Fallback System**: Sistema de respuestas predefinidas cuando IA no está disponible
+- **OpenFDA API**: Integración para consulta de información de medicamentos en tiempo real
 
 ## �️ Entidades de Negocio y Relaciones
 

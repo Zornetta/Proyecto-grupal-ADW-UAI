@@ -1,11 +1,16 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-// Tipos
+
 interface User {
   id: string;
   email: string;
   name: string;
   phone?: string;
+}
+
+interface ValidationError {
+  msg: string;
+  [key: string]: unknown;
 }
 
 interface AuthContextType {
@@ -20,12 +25,13 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({
   user: null,
   loading: true,
-  login: async () => {},
-  register: async () => {},
-  logout: () => {},
+  login: async () => { },
+  register: async () => { },
+  logout: () => { },
   token: null
 });
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -43,11 +49,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [token, setToken] = useState<string | null>(null);
 
-  // Verificar si hay una sesión guardada al cargar
+
   useEffect(() => {
     const savedToken = localStorage.getItem('authToken');
     const savedUser = localStorage.getItem('userData');
-    
+
     if (savedToken && savedUser) {
       try {
         const parsedUser = JSON.parse(savedUser);
@@ -59,7 +65,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         localStorage.removeItem('userData');
       }
     }
-    
+
     setLoading(false);
   }, []);
 
@@ -72,25 +78,24 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         },
         body: JSON.stringify({ email, password }),
       });
-
       const data = await response.json();
 
       if (!response.ok) {
-        // Manejar errores de validación específicos
+
         if (data.error === 'VALIDATION_ERROR' && data.data && Array.isArray(data.data)) {
-          const validationErrors = data.data.map((err: any) => err.msg).join('; ');
+          const validationErrors = data.data.map((err: ValidationError) => err.msg).join('; ');
           throw new Error(`Errores de validación: ${validationErrors}`);
         }
         throw new Error(data.message || "Error al iniciar sesión");
       }
 
-      // Guardar datos en localStorage
+
       localStorage.setItem('authToken', data.data.token);
       localStorage.setItem('userData', JSON.stringify(data.data.user));
-      
+
       setUser(data.data.user);
       setToken(data.data.token);
-      
+
     } catch (error) {
       console.error('Login error:', error);
       throw error;
@@ -104,32 +109,32 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ 
-          email, 
-          password, 
-          name, 
-          phone: phone || undefined 
+        body: JSON.stringify({
+          email,
+          password,
+          name,
+          phone: phone || undefined
         }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        // Manejar errores de validación específicos
+
         if (data.error === 'VALIDATION_ERROR' && data.data && Array.isArray(data.data)) {
-          const validationErrors = data.data.map((err: any) => err.msg).join('; ');
+          const validationErrors = data.data.map((err: ValidationError) => err.msg).join('; ');
           throw new Error(`Errores de validación: ${validationErrors}`);
         }
         throw new Error(data.message || "Error al registrarse");
       }
 
-      // Guardar datos en localStorage
+
       localStorage.setItem('authToken', data.data.token);
       localStorage.setItem('userData', JSON.stringify(data.data.user));
-      
+
       setUser(data.data.user);
       setToken(data.data.token);
-      
+
     } catch (error) {
       console.error('Register error:', error);
       throw error;

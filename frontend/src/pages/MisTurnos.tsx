@@ -35,7 +35,7 @@ const MisTurnos: React.FC = () => {
         }
 
         const data = await response.json();
-        
+
         if (data.success) {
           setTurnos(data.data || []);
         } else {
@@ -80,24 +80,25 @@ const MisTurnos: React.FC = () => {
       }
 
       const data = await response.json();
-      
+
       if (data.success) {
-        // Actualizar estado local
-        setTurnos(prev => 
-          prev.map(turno => 
-            turno.id === turnoId 
+
+        setTurnos(prev =>
+          prev.map(turno =>
+            turno.id === turnoId
               ? { ...turno, estado: 'cancelado' as const }
               : turno
           )
         );
-        
+
         setMessage({ type: 'success', text: 'Turno cancelado exitosamente' });
       } else {
         throw new Error(data.message || 'Error al cancelar el turno');
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error al cancelar turno:', error);
-      setMessage({ type: 'error', text: error.message || 'Error al cancelar el turno' });
+      const errorMessage = error instanceof Error ? error.message : 'Error al cancelar el turno';
+      setMessage({ type: 'error', text: errorMessage });
     } finally {
       setCancelingId(null);
     }
@@ -105,12 +106,12 @@ const MisTurnos: React.FC = () => {
 
   const formatFecha = (fecha: string) => {
     const date = new Date(fecha);
-    
+
     if (isNaN(date.getTime())) {
       console.error('Fecha inválida recibida:', fecha);
       return 'Fecha inválida';
     }
-    
+
     return date.toLocaleDateString('es-ES', {
       weekday: 'long',
       year: 'numeric',
@@ -144,13 +145,13 @@ const MisTurnos: React.FC = () => {
   const puedeSerCancelado = (turno: Turno) => {
     const fechaISO = turno.fecha;
     const [hora, minutos] = turno.hora.split(':');
-    
+
     const fechaTurno = new Date(fechaISO);
     fechaTurno.setHours(parseInt(hora), parseInt(minutos), 0, 0);
-    
+
     const ahora = new Date();
     const horasHastaElTurno = (fechaTurno.getTime() - ahora.getTime()) / (1000 * 60 * 60);
-    
+
     return turno.estado === 'confirmado' && horasHastaElTurno > 24;
   };
 
@@ -208,7 +209,7 @@ const MisTurnos: React.FC = () => {
                           {getEstadoText(turno.estado)}
                         </span>
                       </div>
-                      
+
                       <div className="turno-details">
                         <div className="detail-item">
                           <span className="icon">📅</span>
@@ -258,7 +259,7 @@ const MisTurnos: React.FC = () => {
                           {getEstadoText(turno.estado)}
                         </span>
                       </div>
-                      
+
                       <div className="turno-details">
                         <div className="detail-item">
                           <span className="icon">📅</span>
@@ -291,7 +292,7 @@ const MisTurnos: React.FC = () => {
                           {getEstadoText(turno.estado)}
                         </span>
                       </div>
-                      
+
                       <div className="turno-details">
                         <div className="detail-item">
                           <span className="icon">📅</span>

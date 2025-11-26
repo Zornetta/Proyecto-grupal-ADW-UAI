@@ -37,13 +37,13 @@ const CrearTurno: React.FC = () => {
 
   const getMinDate = () => {
     const today = new Date();
-    today.setDate(today.getDate() + 1); // Mínimo mañana
+    today.setDate(today.getDate() + 1);
     return today.toISOString().split('T')[0];
   };
 
   const getMaxDate = () => {
     const today = new Date();
-    today.setDate(today.getDate() + 60); // Máximo 2 meses
+    today.setDate(today.getDate() + 60);
     return today.toISOString().split('T')[0];
   };
 
@@ -59,11 +59,11 @@ const CrearTurno: React.FC = () => {
 
     try {
       const servicioSeleccionado = servicios.find(s => s.id === formData.servicio);
-      
+
       if (!servicioSeleccionado) {
         throw new Error('Debe seleccionar un servicio válido');
       }
-      
+
       const turnoData = {
         fecha: formData.fecha,
         hora: formData.hora,
@@ -71,7 +71,7 @@ const CrearTurno: React.FC = () => {
         precio: servicioSeleccionado.precio,
         notas: `Consulta de ${servicioSeleccionado.nombre} - ${servicioSeleccionado.descripcion}`
       };
-      
+
       const response = await fetch(`${API_BASE}/turnos`, {
         method: 'POST',
         headers: {
@@ -87,17 +87,18 @@ const CrearTurno: React.FC = () => {
       }
 
       const data = await response.json();
-      
+
       if (data.success) {
         setMessage({ type: 'success', text: 'Turno reservado exitosamente!' });
         setFormData({ fecha: '', hora: '', servicio: '' });
       } else {
         throw new Error(data.message || 'Error al crear el turno');
       }
-      
-    } catch (error: any) {
+
+    } catch (error) {
       console.error('Error al crear turno:', error);
-      setMessage({ type: 'error', text: error.message || 'Error al reservar el turno. Intenta nuevamente.' });
+      const errorMessage = error instanceof Error ? error.message : 'Error al reservar el turno. Intenta nuevamente.';
+      setMessage({ type: 'error', text: errorMessage });
     } finally {
       setLoading(false);
     }
@@ -188,8 +189,8 @@ const CrearTurno: React.FC = () => {
               </div>
             )}
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="btn btn-primary btn-large"
               disabled={loading}
             >

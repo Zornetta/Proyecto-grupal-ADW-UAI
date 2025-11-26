@@ -28,7 +28,8 @@ frontend/src/
 │   ├── 📅 CrearTurno.tsx/css   # Formulario para crear turnos
 │   ├── 📋 MisTurnos.tsx/css    # Lista de turnos del usuario
 │   ├── 💰 Precios.tsx/css      # Información de precios
-│   └── 🤖 ChatBot.tsx/css      # Asistente virtual con IA
+│   ├── 🤖 ChatBot.tsx/css      # Asistente virtual con IA
+│   └── 💊 DrugSearch.tsx/css   # Buscador de medicamentos (Vademécum)
 │
 ├── 📁 components/              # Componentes reutilizables
 │   ├── 📄 index.ts             # Barrel export de componentes
@@ -55,6 +56,7 @@ frontend/src/
 ┌─────────────────────────────────────┐
 │           PÁGINAS (Pages)           │
 │  Home | Login | Turnos | ChatBot    │
+│          DrugSearch (Vademécum)     │
 └─────────────────────────────────────┘
 ```
 
@@ -79,6 +81,7 @@ frontend/src/
 ┌─────────────────────────────────────┐
 │         COMUNICACIÓN API            │
 │     fetch() calls to backend       │
+│     OpenFDA API (External)         │
 └─────────────────────────────────────┘
 ```
 
@@ -102,6 +105,7 @@ main.tsx → App.tsx → AuthProvider → Router → Pages
       <Route path="/login" element={<Login />} />
       <Route path="/precios" element={<Precios />} />
       <Route path="/chatbot" element={<ChatBot />} />
+      <Route path="/buscador-medicamentos" element={<DrugSearch />} />
       <Route path="/crear-turno" element={
         <ProtectedRoute><CrearTurno /></ProtectedRoute>
       } />

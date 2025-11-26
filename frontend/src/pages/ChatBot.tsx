@@ -33,16 +33,16 @@ const ChatBot: React.FC = () => {
     scrollToBottom();
   }, [messages]);
 
-  // Respuestas predefinidas del chatbot
+
   const getBotResponse = (userMessage: string): string => {
     const message = userMessage.toLowerCase().trim();
 
-    // Saludos
+
     if (message.includes('hola') || message.includes('buenos') || message.includes('buenas')) {
       return `¡Hola${user ? ` ${user.name}` : ''}! ¿Cómo puedo ayudarte con tus consultas médicas?`;
     }
 
-    // Preguntas sobre turnos
+
     if (message.includes('turno') || message.includes('cita') || message.includes('reserva')) {
       if (user) {
         return 'Para sacar un turno, puedes ir a la sección "Sacar Turno" en el menú. Allí podrás elegir el tipo de consulta, fecha y horario. ¿Te gustaría que te ayude con algo específico sobre los turnos?';
@@ -51,47 +51,47 @@ const ChatBot: React.FC = () => {
       }
     }
 
-    // Preguntas sobre precios
+
     if (message.includes('precio') || message.includes('costo') || message.includes('cuanto')) {
       return 'Puedes ver todos nuestros precios en la sección "Precios" del menú. Tenemos consultas desde $5,000 para consulta general hasta $8,000 para especialidades como cardiología.';
     }
 
-    // Preguntas sobre especialidades
+
     if (message.includes('especialidad') || message.includes('doctor') || message.includes('medico')) {
       return 'Ofrecemos las siguientes especialidades:\n• Consulta General - $5,000\n• Cardiología - $8,000\n• Dermatología - $7,500\n• Pediatría - $6,000\n• Ginecología - $7,000\n\n¿Te interesa alguna en particular?';
     }
 
-    // Preguntas sobre horarios
+
     if (message.includes('horario') || message.includes('hora') || message.includes('cuando')) {
       return 'Nuestros horarios de atención son:\n• Mañana: 9:00 - 11:30\n• Tarde: 14:00 - 17:00\n\nPuedes reservar turnos en cualquiera de estos horarios según disponibilidad.';
     }
 
-    // Preguntas sobre cancelaciones
+
     if (message.includes('cancelar') || message.includes('cancelacion')) {
       return 'Puedes cancelar tu turno hasta 24 horas antes de la cita. Para cancelar, ve a "Mis Turnos" y selecciona "Cancelar Turno". No se cobra ningún costo por cancelaciones con más de 24hs de anticipación.';
     }
 
-    // Preguntas sobre registro
+
     if (message.includes('registro') || message.includes('registrar') || message.includes('cuenta')) {
       return 'Para registrarte es muy fácil:\n1. Haz clic en "Iniciar Sesión" en el menú\n2. Selecciona "Crear cuenta"\n3. Completa tus datos (email, nombre, teléfono y contraseña)\n4. ¡Ya puedes sacar turnos!\n\nEl registro es gratuito y seguro.';
     }
 
-    // Preguntas sobre ubicación
+
     if (message.includes('donde') || message.includes('direccion') || message.includes('ubicacion')) {
       return 'Nuestra clínica está ubicada en el centro de la ciudad. Una vez que reserves tu turno, recibirás todos los detalles de ubicación y cómo llegar.';
     }
 
-    // Preguntas sobre ayuda
+
     if (message.includes('ayuda') || message.includes('help') || message.includes('problema')) {
       return 'Estoy aquí para ayudarte. Puedo responder preguntas sobre:\n• Sacar turnos\n• Precios y especialidades\n• Horarios de atención\n• Cancelaciones\n• Registro de cuenta\n\n¿Qué necesitas saber?';
     }
 
-    // Despedidas
+
     if (message.includes('gracias') || message.includes('chau') || message.includes('adios')) {
       return '¡De nada! Fue un placer ayudarte. Si necesitas algo más, no dudes en escribirme. ¡Que tengas un excelente día!';
     }
 
-    // Respuesta por defecto
+
     return 'Entiendo que necesitas ayuda, pero no estoy seguro de cómo responder a eso. Puedo ayudarte con:\n• Información sobre turnos\n• Precios y especialidades\n• Horarios\n• Registro de cuenta\n\n¿Podrías ser más específico sobre lo que necesitas?';
   };
 
@@ -111,7 +111,7 @@ const ChatBot: React.FC = () => {
     setIsTyping(true);
 
     try {
-      // Intentar usar el endpoint de IA del backend
+
       const response = await fetch(`${API_BASE}/chat/message`, {
         method: 'POST',
         headers: {
@@ -146,8 +146,8 @@ const ChatBot: React.FC = () => {
 
     } catch (error) {
       console.error('Error al comunicarse con el bot:', error);
-      
-      // Fallback a respuestas locales si falla la IA
+
+
       const fallbackResponse = getBotResponse(currentInput);
       const botResponse: Message = {
         id: (Date.now() + 1).toString(),
@@ -170,9 +170,9 @@ const ChatBot: React.FC = () => {
   };
 
   const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('es-ES', { 
-      hour: '2-digit', 
-      minute: '2-digit' 
+    return date.toLocaleTimeString('es-ES', {
+      hour: '2-digit',
+      minute: '2-digit'
     });
   };
 
@@ -194,7 +194,7 @@ const ChatBot: React.FC = () => {
         <div className="chatbot-header">
           <h1>🤖 Asistente Virtual TurnosMed</h1>
           <p>
-            {user 
+            {user
               ? `¡Hola ${user.name}! Pregúntame lo que necesites sobre nuestros servicios médicos.`
               : 'Hola! Soy tu asistente virtual. Puedo ayudarte con información sobre turnos, precios y servicios.'
             }

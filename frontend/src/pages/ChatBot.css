@@ -59,6 +59,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -154,10 +155,14 @@
 }
 
 @keyframes typing {
-  0%, 60%, 100% {
+
+  0%,
+  60%,
+  100% {
     transform: translateY(0);
     opacity: 0.5;
   }
+
   30% {
     transform: translateY(-10px);
     opacity: 1;
@@ -273,7 +278,7 @@
   box-shadow: none;
 }
 
-/* Scrollbar personalizado */
+
 .messages-container::-webkit-scrollbar {
   width: 6px;
 }
@@ -292,7 +297,7 @@
   background: #a0aec0;
 }
 
-/* Responsive */
+
 @media (max-width: 768px) {
   .chatbot-page {
     padding: 10px;

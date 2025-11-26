@@ -13,6 +13,7 @@ Este directorio contiene toda la documentación técnica y de arquitectura del s
 4. **Sacar turno** - Reservar citas médicas
 5. **Ver turnos** - Visualizar turnos agendados
 6. **Cancelar turnos** - Cancelar con políticas de tiempo
+7. **Buscar Medicamentos** - Consultar Vademécum con API OpenFDA
 
 ### 🛠 Stack Tecnológico
 - **Frontend**: React 18 + TypeScript + Vite + React Router
